@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nexum EDU — Documento Madre (para Lead)</title>
+  <meta name="description" content="Nexum EDU: el sistema SaaS que te ayuda a crear tu propia escuela de Tecnología Educativa + IA usando herramientas simples (Google + WhatsApp + YouTube)." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --soft:#1a2550;
+      --text:#eaf0ff;
+      --muted:#b8c4ff;
+      --accent:#56f2c3;
+      --accent2:#7aa7ff;
+      --warn:#ffdd7a;
+      --ok:#7dff9b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 14px;
+      --max: 1080px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(122,167,255,.25), transparent 60%),
+                  radial-gradient(900px 500px at 80% 20%, rgba(86,242,195,.18), transparent 60%),
+                  radial-gradient(1000px 600px at 50% 100%, rgba(255,221,122,.12), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.35;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 64px;}
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px; border-radius:999px;
+      background:rgba(86,242,195,.10);
+      border:1px solid rgba(86,242,195,.22);
+      color:var(--muted);
+      font-weight:600;
+      letter-spacing:.2px;
+    }
+    .hero{
+      margin-top:14px;
+      padding:28px;
+      border-radius:var(--radius);
+      background: linear-gradient(135deg, rgba(18,26,51,.9), rgba(18,26,51,.65));
+      border:1px solid rgba(122,167,255,.18);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(600px 280px at 30% 20%, rgba(86,242,195,.25), transparent 60%),
+                  radial-gradient(520px 260px at 80% 30%, rgba(122,167,255,.25), transparent 60%);
+      filter:blur(8px);
+      opacity:.85;
+      pointer-events:none;
+    }
+    .hero > *{position:relative; z-index:1}
+    h1{
+      margin:12px 0 8px;
+      font-size:clamp(28px, 4vw, 44px);
+      line-height:1.05;
+      letter-spacing:-.5px;
+    }
+    .sub{
+      font-size:clamp(16px, 2.2vw, 19px);
+      color:var(--muted);
+      max-width:850px;
+      margin:0 0 18px;
+    }
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 16px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:800;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      box-shadow:0 10px 24px rgba(0,0,0,.25);
+      transition:transform .12s ease, background .12s ease, border-color .12s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(86,242,195,.95), rgba(122,167,255,.85));
+      color:#071022;
+      border-color:rgba(86,242,195,.0);
+    }
+    .btn.primary:hover{background: linear-gradient(135deg, rgba(86,242,195,1), rgba(122,167,255,1))}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+    .card{
+      grid-column: span 12;
+      background: linear-gradient(180deg, rgba(18,26,51,.85), rgba(18,26,51,.68));
+      border:1px solid rgba(122,167,255,.16);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+    .card h2{margin:0 0 10px; font-size:20px; letter-spacing:-.2px}
+    .card p{margin:8px 0; color:var(--muted)}
+    .mini{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+      margin-top:12px;
+    }
+    .tile{
+      grid-column: span 12;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--radius2);
+      padding:14px;
+    }
+    .tile strong{display:block; margin-bottom:6px}
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius:999px;
+      font-weight:700;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      margin:6px 8px 0 0;
+    }
+    .kpi{
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;
+    }
+    .kpi .tag{border-color:rgba(86,242,195,.22); background:rgba(86,242,195,.10)}
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+      margin-top:10px;
+    }
+    .step{
+      grid-column: span 12;
+      padding:14px;
+      border-radius:var(--radius2);
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      position:relative;
+      overflow:hidden;
+    }
+    .step:before{
+      content:"";
+      position:absolute; left:-30px; top:-30px;
+      width:120px; height:120px;
+      background: radial-gradient(circle at 30% 30%, rgba(86,242,195,.22), transparent 60%);
+      filter:blur(2px);
+    }
+    .step h3{margin:0 0 6px; font-size:18px}
+    .step p{margin:0; color:var(--muted)}
+    .divider{
+      height:1px; background:rgba(255,255,255,.10);
+      margin:14px 0;
+    }
+    .footer{
+      margin-top:18px;
+      padding:18px;
+      border-radius:var(--radius);
+      border:1px dashed rgba(122,167,255,.25);
+      background:rgba(18,26,51,.55);
+      color:var(--muted);
+    }
+    .small{font-size:13px; color:rgba(184,196,255,.85)}
+    @media (min-width: 820px){
+      .card{padding:22px}
+      .tile{grid-column: span 6}
+      .step{grid-column: span 6}
+      .wide{grid-column: span 12}
+      .half{grid-column: span 6}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="pill">🌱 Nexum EDU — Sistema SaaS para crear tu escuela (con IA, sin programar)</div>
+
+    <section class="hero">
+      <h1>Creá tu propia escuela de<br/>Tecnología Educativa + IA</h1>
+      <p class="sub">
+        Nexum EDU es un sistema simple y potente (tipo “SaaS educativo”) que te guía paso a paso para
+        <strong>armar tu escuela</strong>, <strong>ofrecer tus cursos</strong> y <strong>empezar a dar clases en 30 días</strong>,
+        usando herramientas que ya conocés: Google + WhatsApp + YouTube.
+      </p>
+
+      <div class="ctaRow">
+        <a class="btn primary" href="#como-funciona">🚀 Ver cómo funciona</a>
+        <a class="btn" href="#herramientas">🧩 Las 6 herramientas</a>
+        <a class="btn" href="#plan-30">🗓️ Plan 30 días</a>
+      </div>
+
+      <div class="kpi">
+        <span class="tag">🤖 IA = crear sin saber programar</span>
+        <span class="tag">🎓 Aprendés y luego enseñás lo mismo</span>
+        <span class="tag">📢 Vendés primero, enseñás después</span>
+        <span class="tag">🎥 Te volvés YouTuber educativo</span>
+      </div>
+    </section>
+
+    <div class="grid">
+
+      <section id="como-funciona" class="card">
+        <h2>🧠 ¿Qué es Nexum EDU realmente?</h2>
+        <p>
+          No es “un curso más” ni una plataforma complicada. Nexum EDU es un <strong>sistema operativo educativo</strong>
+          para que un docente se transforme en <strong>fundador de su escuela</strong>.
+        </p>
+        <p>
+          La magia está en el orden: primero creás algo real con IA, lo mostrás, lo ofrecés… y recién después arrancás
+          tus clases con alumnos reales. Ese orden te da claridad, confianza y resultados.
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="mini">
+          <div class="tile">
+            <strong>✅ Qué te da Nexum EDU</strong>
+            <span class="tag">Estructura</span>
+            <span class="tag">Plantillas</span>
+            <span class="tag">Cursos listos</span>
+            <span class="tag">Acompañamiento</span>
+            <span class="tag">Método replicable</span>
+          </div>
+          <div class="tile">
+            <strong>🚫 Qué NO es</strong>
+            <span class="tag">No es franquicia</span>
+            <span class="tag">No es “solo teoría”</span>
+            <span class="tag">No requiere ser técnico</span>
+            <span class="tag">No exige programar</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="herramientas" class="card">
+        <h2>🧩 Las 6 herramientas (simples, poderosas y conocidas)</h2>
+        <p>
+          Nexum EDU funciona sobre herramientas del mundo real. Sin inventos raros. Sin software difícil.
+          <strong>Google + WhatsApp + YouTube</strong>.
+        </p>
+
+        <div class="mini">
+          <div class="tile">
+            <strong>1) Google Classroom — “El aula viva”</strong>
+            <p>Ahí aprendés como alumno y luego replicás el curso en tu escuela para tus propios alumnos.</p>
+          </div>
+          <div class="tile">
+            <strong>2) Google Drive — “El cerebro”</strong>
+            <p>Carpetas, materiales, plantillas y orden total para escalar hasta 50 cursos sin caos.</p>
+          </div>
+          <div class="tile">
+            <strong>3) Google Sites — “Tu escuela visible”</strong>
+            <p>Tu página institucional simple y profesional para que confíen en vos desde el primer click.</p>
+          </div>
+          <div class="tile">
+            <strong>4) Google Forms — “Inscripciones”</strong>
+            <p>Convierte interesados en alumnos organizados. Sin enredos. Sin perder gente.</p>
+          </div>
+          <div class="tile">
+            <strong>5) WhatsApp — “El canal humano”</strong>
+            <p>Comunidad, acompañamiento y venta natural. La confianza se construye conversando.</p>
+          </div>
+          <div class="tile">
+            <strong>6) YouTube — “Tu autoridad pública”</strong>
+            <p>Entregás tareas en video. Te volvés YouTuber educativo. Mostrás evidencia real de lo que sabés.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🔥 El inicio obligatorio: arrancás por el Curso 4</h2>
+        <p>
+          Desde el día 1 todos empiezan por un curso que impacta y se puede mostrar:
+        </p>
+
+        <div class="tile wide">
+          <strong>Curso 4 — “Mi primera página web con IA para controlar un velador remoto” 💡🌐</strong>
+          <p>
+            Construís algo real con IA, lo probás, lo grabás y lo publicás. Eso te da confianza y te pone en modo creador.
+          </p>
+          <div class="kpi">
+            <span class="tag">✅ Visible</span>
+            <span class="tag">✅ Vendible</span>
+            <span class="tag">✅ Sin programación pesada</span>
+            <span class="tag">✅ Demostrable en video</span>
+          </div>
+        </div>
+
+        <p class="small">
+          Idea clave: <strong>primero creás algo real</strong> (y lo mostrás), luego ofrecés tu curso, y después enseñás.
+        </p>
+      </section>
+
+      <section id="plan-30" class="card">
+        <h2>🗓️ Plan simple: vendés hoy, empezás a dar clases en 30 días</h2>
+        <p>
+          Nexum EDU trabaja con una estrategia muy humana: en 30 días te preparás, armás tu escuela y juntás interesados.
+          Cuando llega el día 30, arrancás con alumnos reales.
+        </p>
+
+        <div class="steps">
+          <div class="step">
+            <h3>📍 Día 1</h3>
+            <p>Hacés el Curso 4, creás tu demo real y lo subís a YouTube como evidencia.</p>
+          </div>
+          <div class="step">
+            <h3>📍 Semana 1</h3>
+            <p>Definís tu escuela, armás tu flyer con IA y empezás a ofrecer en físico y/o redes.</p>
+          </div>
+          <div class="step">
+            <h3>📍 Días 7–30</h3>
+            <p>Seguís aprendiendo, practicando y sumando interesados. Ordenás todo con Forms + WhatsApp.</p>
+          </div>
+          <div class="step">
+            <h3>🚀 Día 30</h3>
+            <p>Comenzás tus clases. Enseñás el mismo curso que ya hiciste con Nexum EDU. Replicable y seguro.</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="mini">
+          <div class="tile">
+            <strong>📚 Los 3 primeros cursos que vas a enseñar</strong>
+            <p>1) Juegos pedagógicos<br/>2) Tinkercad Electricidad<br/>3) Tinkercad Electrónica + IA</p>
+          </div>
+          <div class="tile">
+            <strong>🔁 La fórmula Nexum</strong>
+            <p><strong>Aprendés</strong> como alumno → <strong>Replicás</strong> como docente → <strong>Monetizás</strong> con tu escuela.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🌟 ¿Qué estás construyendo con Nexum EDU?</h2>
+        <p>
+          Estás construyendo algo grande, pero simple: una <strong>escuela tecnológica sostenible</strong> con tu nombre,
+          tu estilo y tu comunidad. Nexum EDU te da el sistema para que no estés solo.
+        </p>
+        <div class="kpi">
+          <span class="tag">🏫 Escuela propia</span>
+          <span class="tag">🎥 Autoridad en YouTube</span>
+          <span class="tag">📲 Comunidad en WhatsApp</span>
+          <span class="tag">🧩 Sistema replicable</span>
+        </div>
+      </section>
+
+      <section class="footer">
+        <strong>📌 Nota importante</strong>
+        <p>
+          Nexum EDU está diseñado para docentes y educadores que quieren enseñar tecnología educativa con IA
+          de manera simple y efectiva. No necesitás ser programador. Necesitás un sistema claro.
+        </p>
+        <p class="small">
+          Este documento es la versión “lead-friendly” del <strong>Documento Madre</strong> del proyecto Nexum EDU.
+        </p>
+      </section>
+
+    </div>
+  </div>
+</body>
+</html>
